@@ -4,343 +4,192 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TDashCam for Tesla</title>
-<meta name="description" content="Tesla dashcam viewer with driving data overlay · 테슬라 블랙박스 뷰어 · iPhone, iPad, Android">
+<meta name="description" content="Watch, trim and save Tesla dashcam videos with speed, gear and steering · 테슬라 블랙박스 영상을 주행 정보와 함께 보고 잘라서 저장하는 앱 · iPhone, iPad, Android">
+<meta name="theme-color" content="#E3E5E8">
 <meta property="og:title" content="TDashCam for Tesla">
-<meta property="og:description" content="Tesla dashcam viewer with driving data overlay · 테슬라 블랙박스 뷰어">
+<meta property="og:description" content="Watch Tesla dashcam clips with speed, gear and steering, then trim and save them. iPhone, iPad, Android.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://egg2dev.github.io/tdashcam/img/iphone-01-viewer.jpg">
+<meta property="og:url" content="https://egg2dev.github.io/tdashcam/">
+<meta property="og:image" content="https://egg2dev.github.io/tdashcam/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <style>
-  :root { --bg:#f6f7f9; --card:#fff; --fg:#14181f; --sub:#5b6472; --btn:#14181f; --btnfg:#fff; --line:#e3e6eb; --accent:#1a5fe0; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0e1116; --card:#171b22; --fg:#f2f4f7; --sub:#98a2b3; --btn:#f2f4f7; --btnfg:#14181f; --line:#262c36; --accent:#6ea0ff; } }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--fg);
-         font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans","PingFang SC","PingFang TC",sans-serif; }
-  .wrap { max-width:960px; margin:0 auto; padding:0 16px; }
-  .langbar { display:flex; justify-content:flex-end; padding-top:14px; }
-  .langbar select { font:inherit; font-size:14px; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:6px 10px; }
-  header.hero { text-align:center; padding:32px 0 40px; }
-  header.hero h1 { margin:0 0 10px; font-size:clamp(28px,6vw,40px); letter-spacing:-.02em; }
-  header.hero p { margin:0 auto 28px; max-width:560px; color:var(--sub); font-size:18px; }
-  .btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-  a.btn { display:inline-block; min-width:220px; padding:14px 20px; border-radius:12px; background:var(--btn); color:var(--btnfg); text-decoration:none; font-weight:600; }
-  .free { margin-top:14px; font-size:13px; color:var(--sub); }
-  section { padding:36px 0; }
-  h2 { margin:0 0 20px; font-size:24px; text-align:center; letter-spacing:-.01em; }
-  .gallery { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 16px 16px; margin:0 -16px; -webkit-overflow-scrolling:touch; }
-  .shot { flex:0 0 auto; scroll-snap-align:center; margin:0; text-align:center; }
-  .shot img { display:block; height:420px; width:auto; max-width:none; border-radius:18px; border:1px solid var(--line); background:var(--card); }
-  .shot.wide img { height:260px; }
-  .shot figcaption { margin-top:10px; font-size:14px; color:var(--sub); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
-  .card h3 { margin:0 0 6px; font-size:17px; }
-  .card p { margin:0; color:var(--sub); font-size:15px; }
-  .steps { max-width:620px; margin:0 auto; padding-left:22px; color:var(--sub); }
-  .steps li { margin:8px 0; }
-  .steps b { color:var(--fg); }
-  footer { padding:32px 0 48px; text-align:center; color:var(--sub); font-size:14px; border-top:1px solid var(--line); margin-top:24px; }
-  footer a { color:var(--accent); text-decoration:none; margin:0 8px; }
-  @media (max-width:520px) { .shot img { height:360px; } .shot.wide img { height:220px; } }
+:root{--grey:#E3E5E8;--ink:#17181A;--sub:#51555B;--red:#D34419;--pad:clamp(20px,5vw,64px);--gap:clamp(76px,11vw,148px);--col:calc((min(100vw,1240px) - 2*var(--pad) - clamp(32px,7vw,110px))/2);--h:clamp(40px,5.7vw,78px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--grey);color:var(--ink);font:500 clamp(17px,1.5vw,20px)/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:lang(ko){font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+:lang(ja){font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;word-break:auto-phrase}
+:lang(zh-Hans){font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif}
+:lang(zh-Hant){font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+section{padding-block:var(--gap);overflow:hidden}
+h1,h2{font-weight:800;line-height:1.12;letter-spacing:-.035em;font-size:min(var(--h),calc(var(--col)*.96/var(--n,1)));text-wrap:balance}
+:lang(ja) :is(h1,h2),:lang(zh-Hans) :is(h1,h2),:lang(zh-Hant) :is(h1,h2){letter-spacing:-.01em;--h:clamp(36px,5vw,68px)}
+.lead{margin-top:clamp(18px,2vw,28px);font-size:clamp(18px,1.75vw,23px);color:var(--sub);max-width:30em}
+.red{background:var(--red);color:#fff}.red .lead,.red figcaption{color:#FFE9E1}
+.ink{background:var(--ink);color:#fff}.ink .lead,.ink figcaption{color:#A9ACB1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,110px);align-items:center}
+.more{margin-top:36px;padding:0;list-style:none;max-width:32em;border-top:1px solid #0002}
+.more li{padding:16px 0;border-bottom:1px solid #0002}
+figcaption b{display:block;color:#fff;font-size:1.2em;letter-spacing:-.02em}
+
+.bar{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.bar a{display:flex;align-items:center;gap:11px;font-weight:700;text-decoration:none;letter-spacing:-.02em}
+.bar a img{width:36px;border-radius:9px}
+select{appearance:none;-webkit-appearance:none;font:inherit;font-size:15px;color:inherit;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2317181A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;border:0;border-radius:11px;padding:10px 38px 10px 14px;min-height:44px;max-width:44vw}
+.hero{padding-block:0}
+.hero .two{grid-template-columns:1.02fr .98fr;gap:clamp(20px,3vw,48px);min-height:min(760px,86vh)}
+.hero .txt{padding-block:clamp(36px,6vw,80px)}
+.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(28px,3vw,40px)}
+.store{display:block;min-width:176px;padding:14px 22px 15px;border-radius:16px;background:var(--ink);color:#fff;text-decoration:none;line-height:1.3;transition:background .15s}
+.store b{display:block;font-size:19px;letter-spacing:-.02em}.store span{font-size:14px;color:#B4B7BC}
+.store:hover{background:#34363a}
+.ink .store{background:#fff;color:var(--ink)}.ink .store span{color:var(--sub)}.ink .store:hover{background:var(--grey)}
+.free{margin-top:16px;font-size:15px;color:var(--sub)}.ink .free{color:#A9ACB1}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}.red :focus-visible,.ink :focus-visible{outline-color:#fff}
+
+.dev{position:relative;background:#0c0c0d;--w:300px;width:var(--w);padding:calc(var(--w)*.028);border-radius:calc(var(--w)*.155)}
+.dev img{border-radius:calc(var(--w)*.127)}
+.dev::after{content:"";position:absolute;left:50%;top:calc(var(--w)*.052);width:calc(var(--w)*.255);height:calc(var(--w)*.075);margin-left:calc(var(--w)*-.1275);background:#000;border-radius:99px}
+.pad{padding:calc(var(--w)*.022);border-radius:calc(var(--w)*.055)}.pad img{border-radius:calc(var(--w)*.035)}.pad::after{content:none}
+.wide{--w:min(300px,42vw);width:100%;background:#34363a;padding:1.25%;border-radius:clamp(22px,4.2vw,56px)}
+.wide img{border-radius:clamp(18px,3.6vw,47px)}
+.wide::after{left:2.5%;top:50%;width:3.2%;height:25%;margin:0;transform:translateY(-50%)}
+.duo{position:relative;align-self:stretch;min-height:640px}
+.duo .pad{--w:min(500px,40vw);position:absolute;right:calc(var(--pad)*-.2);top:64px}
+.duo .ph{--w:min(292px,23vw);position:absolute;left:0;top:190px;box-shadow:0 0 0 7px var(--grey)}
+.ph.solo{--w:min(400px,36vw);margin:0 auto calc(var(--gap)*-1 - 190px)}
+.tiles{max-width:540px;margin-inline:auto 0}
+
+.stage{position:relative;margin-top:clamp(36px,5vw,64px);aspect-ratio:2896/1876;border-radius:clamp(16px,2.4vw,34px);overflow:hidden;background:#000}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage button{position:absolute;width:22%;padding:0;border:0;background:none;border-radius:clamp(7px,1.1vw,16px);overflow:hidden;cursor:pointer;box-shadow:0 0 0 2px #0006;transition:box-shadow .15s}
+.stage button:hover{box-shadow:0 0 0 3px #fff}
+.t1{left:2.2%;top:3.4%}.t2{left:39%;top:3.4%}.t3{right:2.2%;top:3.4%}.t4{left:2.2%;bottom:3.4%}.t5{right:2.2%;bottom:3.4%}
+.under{display:flex;justify-content:space-between;gap:24px;margin-top:20px}
+.under output{flex:none;color:#fff;font-weight:700}
+.fs{margin-top:clamp(56px,8vw,110px);display:grid;grid-template-columns:1.9fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+
+.pair{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:1fr 1.504fr;gap:clamp(16px,2vw,28px)}
+.pair img{border-radius:clamp(12px,1.6vw,22px)}.pair figcaption{margin-top:18px}
+
+.load{background:#F3F4F5}
+.how{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px)}
+.how h3{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.025em;margin-bottom:10px;color:var(--red)}
+.how p{font-size:clamp(18px,1.75vw,23px)}
+.know{margin-top:clamp(40px,5vw,72px);padding:26px 0 0;border-top:1px solid #0002;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px clamp(24px,4vw,56px);font-size:16px;color:var(--sub)}
+.end{padding-bottom:36px}
+.end .icon{width:clamp(84px,9vw,120px);border-radius:23%;margin-bottom:28px}
+footer{margin-top:var(--gap);padding-top:22px;border-top:1px solid #fff2;display:flex;flex-wrap:wrap;gap:6px 24px;color:#A9ACB1;font-size:15px}
+footer a{padding:8px 0;text-underline-offset:3px}footer span{padding:8px 0;margin-left:auto}
+
+@media(max-width:820px){
+:root{--col:calc(100vw - 2*var(--pad))}
+.two,.hero .two,.fs,.pair,.how,.know{grid-template-columns:1fr}
+.hero .two{min-height:0;gap:0}.hero .txt{padding-block:28px 44px}
+.duo{min-height:0;height:118vw;max-height:640px}.duo .pad{display:none}.duo .ph{--w:min(400px,76vw);left:50%;top:0;transform:translateX(-50%);box-shadow:none}
+.pic{order:2}.ph.solo{--w:min(400px,76vw);margin-bottom:calc(var(--gap)*-1 - 120px)}.tiles{margin-inline:auto}
+.stage{margin-inline:calc(var(--pad)*-1);border-radius:0}.stage button{width:25%}.t2{left:37.5%}
+.pair img{border-radius:14px}.store{flex:1 1 176px}
+.under{flex-direction:column-reverse;gap:8px}footer span{margin-left:0;width:100%}
+}
+::view-transition-group(*){animation-duration:.32s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="langbar">
-    <select id="lang" aria-label="Language">
-      <option value="ko">한국어</option>
-      <option value="en">English</option>
-      <option value="de">Deutsch</option>
-      <option value="es">Español</option>
-      <option value="fr">Français</option>
-      <option value="ja">日本語</option>
-      <option value="pt">Português</option>
-      <option value="zh-Hans">简体中文</option>
-      <option value="zh-Hant">繁體中文</option>
-    </select>
-  </div>
+<section class="hero"><div class="in">
+<div class="bar"><a href="./"><img src="img/icon.png" width="192" height="192" alt="">TDashCam</a>
+<select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="ja">日本語</option><option value="pt">Português</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option></select></div>
+<div class="two">
+<div class="txt"><h1 data-t="h1">테슬라 블랙박스<br>폰으로 보기</h1><p class='lead' data-t="p1">USB에 담긴 영상을 폰으로 옮긴 뒤 불러오세요.</p><div class="stores"><a class="store" data-os="ios" href="https://apps.apple.com/app/id6818066975"><b>App Store</b><span>iPhone · iPad</span></a><a class="store" data-os="android" href="https://play.google.com/store/apps/details?id=com.eggdev.tesladashcampro"><b>Google Play</b><span>Android</span></a></div><p class='free' data-t="free">무료 · 광고 제거는 한 번 결제로</p></div>
+<div class="duo"><div class="dev pad"><img data-img="ipad" width="1000" height="1333" alt="" decoding="async"></div><div class="dev ph"><img data-img="view" width="780" height="1695" alt="" decoding="async"></div></div>
+</div></div></section>
 
-  <header class="hero">
-    <h1>TDashCam for Tesla</h1>
-    <p data-i18n="desc">테슬라 블랙박스 영상을 속도·기어·조향 같은 주행 정보와 함께 보고, 시각과 주행 정보를 영상에 새겨 저장하세요. 6개 카메라를 한 화면에서.</p>
-    <div class="btns">
-      <a class="btn" id="ios" href="https://apps.apple.com/app/id6818066975">App Store (iPhone · iPad)</a>
-      <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.eggdev.tesladashcampro">Google Play (Android)</a>
-    </div>
-    <div class="free" data-i18n="free">무료 · 광고 제거는 한 번 결제로</div>
-  </header>
+<section class="red"><div class="in two">
+<div><h2 data-t="h2">그때 속도가<br>몇이었는지</h2><p class='lead' data-t="p2">조향, 브레이크, 방향지시등, FSD까지.<br>차가 영상에 남긴 값을 그대로 보여 줍니다.</p></div>
+<div class="tiles"><img data-img="tiles" width="1000" height="1468" alt="" loading=lazy decoding="async"></div>
+</div></section>
 
-  <section>
-    <h2 data-i18n="shots">화면 미리보기</h2>
-    <div class="gallery">
-      <figure class="shot"><img loading="lazy" src="img/iphone-01-viewer.jpg" alt=""><figcaption data-i18n="c_viewer">뷰어 · 주행 정보</figcaption></figure>
-      <figure class="shot"><img loading="lazy" src="img/iphone-03-map.jpg" alt=""><figcaption data-i18n="c_map">경로 지도</figcaption></figure>
-      <figure class="shot wide"><img loading="lazy" src="img/iphone-02-grid.jpg" alt=""><figcaption data-i18n="c_grid">6캠 동시 보기</figcaption></figure>
-      <figure class="shot wide"><img loading="lazy" src="img/iphone-04-fullscreen.jpg" alt=""><figcaption data-i18n="c_full">가로 전체화면</figcaption></figure>
-      <figure class="shot"><img loading="lazy" src="img/iphone-05-encode.jpg" alt=""><figcaption data-i18n="c_enc">타임스탬프 인코딩</figcaption></figure>
-      <figure class="shot wide"><img loading="lazy" src="img/ipad-02-viewer-landscape.jpg" alt=""><figcaption data-i18n="c_ipad">iPad 분할 화면</figcaption></figure>
-    </div>
-  </section>
+<section class="ink"><div class="in">
+<h2 data-t="h3">카메라 여섯 대를<br>한 번에</h2>
+<figure><div class="stage"><img id="main" src="img/cam-front.webp" data-cam="front" width="1400" height="907" alt="" loading="lazy" decoding="async"><button type="button" class="t1" data-cam="left_pillar"><img src="img/cam-left_pillar.webp" width="1200" height="777" alt="" loading="lazy" decoding="async"></button><button type="button" class="t2" data-cam="back"><img src="img/cam-back.webp" width="1200" height="777" alt="" loading="lazy" decoding="async"></button><button type="button" class="t3" data-cam="right_pillar"><img src="img/cam-right_pillar.webp" width="1200" height="777" alt="" loading="lazy" decoding="async"></button><button type="button" class="t4" data-cam="left_repeater"><img src="img/cam-left_repeater.webp" width="1200" height="777" alt="" loading="lazy" decoding="async"></button><button type="button" class="t5" data-cam="right_repeater"><img src="img/cam-right_repeater.webp" width="1200" height="777" alt="" loading="lazy" decoding="async"></button></div>
+<figcaption class="under"><span><b data-t="g0">격자 보기</b><span data-t="g1">작은 화면을 누르면 그 카메라가 크게 바뀝니다.</span></span><output id="cam" aria-live="polite">전면</output></figcaption></figure>
+<figure class="fs"><div class="dev wide"><img data-img="full" width="1400" height="644" alt="" loading=lazy decoding="async"></div><figcaption><b data-t="f0">전체 화면</b><span data-t="f1">속도와 지도는 옮기거나 접을 수 있습니다.</span></figcaption></figure>
+</div></section>
 
-  <section>
-    <h2 data-i18n="feats">주요 기능</h2>
-    <div class="grid">
-      <div class="card"><h3 data-i18n="f1t">시각·주행 정보 영상 저장</h3><p data-i18n="f1d">촬영 시각과 속도·기어·조향각·방향지시등 등을 영상에 새겨 새 영상으로 저장하고 바로 공유합니다.</p></div>
-      <div class="card"><h3 data-i18n="f2t">멀티 카메라 뷰어</h3><p data-i18n="f2d">전방·후방·좌우 리피터·필러 카메라를 빠르게 전환하고, 시간대 탭으로 원하는 순간으로 이동합니다.</p></div>
-      <div class="card"><h3 data-i18n="f3t">주행 정보(SEI) 표시</h3><p data-i18n="f3d">기어·속도·브레이크·가속·방향지시등·조향각·오토파일럿 상태를 영상과 동기화해 보여 줍니다.</p></div>
-      <div class="card"><h3 data-i18n="f4t">경로 지도</h3><p data-i18n="f4d">영상의 위치 정보로 주행 경로를 지도에 그리고, 재생에 맞춰 현재 위치가 움직입니다.</p></div>
-      <div class="card"><h3 data-i18n="f5t">6캠 격자 · 전체화면</h3><p data-i18n="f5d">최대 6개 카메라를 동시에 재생하고, 가로 전체화면에서는 지도와 주행 정보를 작은 창으로 띄웁니다. iPad는 분할 화면을 지원합니다.</p></div>
-      <div class="card"><h3 data-i18n="f6t">내 기기 안에서만 처리</h3><p data-i18n="f6d">영상과 위치 정보는 기기 안에서만 처리되며 서버로 전송되지 않습니다.</p></div>
-    </div>
-  </section>
+<section><div class="in two">
+<div class="pic"><div class="dev ph solo"><img data-img="trim" width="780" height="1695" alt="" loading=lazy decoding="async"></div></div>
+<div><h2 data-t="h4">필요한 구간만<br>잘라서 저장</h2><p class='lead' data-t="p4">1분씩 나뉜 영상도 하나로 이어 붙입니다.</p><ul class="more"><li data-t="a1">시각 글자의 위치와 크기를 고를 수 있습니다.</li><li data-t="a2">주행 정보를 넣어도 해상도는 그대로입니다. 기기가 지원하지 않는 해상도면 낮춰서 저장하고 알려 줍니다.</li></ul></div>
+</div></section>
 
-  <section>
-    <h2 data-i18n="how">이렇게 사용하세요</h2>
-    <ol class="steps">
-      <li data-i18n="s1"><b>영상 가져오기</b> — 차에서 뺀 USB의 TeslaCam 폴더를 파일 앱(또는 Android 파일)으로 기기에 저장합니다.</li>
-      <li data-i18n="s2"><b>보기</b> — 뷰어 탭에서 재생하고, 카메라 전환·6캠 격자·지도를 확인합니다.</li>
-      <li data-i18n="s3"><b>저장</b> — 인코딩 탭에서 시각·주행 정보를 새겨 사진 앱(또는 다운로드 폴더)에 저장합니다.</li>
-    </ol>
-    <p class="free" style="text-align:center;margin-top:16px" data-i18n="note">주행 정보는 테슬라가 블랙박스 영상에 기록한 데이터를 읽어 표시합니다. 테슬라 앱이나 메신저로 받은 영상에는 포함되지 않을 수 있습니다.</p>
-  </section>
+<section class="red"><div class="in">
+<h2 data-t="h5">여러 카메라를<br>영상 하나로</h2>
+<div class="pair"><figure><img data-img="pip" width="1400" height="975" alt="" loading=lazy decoding="async"><figcaption><b data-t="pip0">PIP</b><span data-t="pip1">앞 화면 위에 뒤 화면을 작게 얹습니다.</span></figcaption></figure>
+<figure><img data-img="merged" width="1600" height="740" alt="" loading=lazy decoding="async"><figcaption><b data-t="mer0">병합</b><span data-t="mer1">여섯 대를 나란히 붙입니다.</span></figcaption></figure></div>
+</div></section>
 
-  <section style="text-align:center">
-    <div class="btns">
-      <a class="btn" id="ios2" href="https://apps.apple.com/app/id6818066975">App Store (iPhone · iPad)</a>
-      <a class="btn" id="android2" href="https://play.google.com/store/apps/details?id=com.eggdev.tesladashcampro">Google Play (Android)</a>
-    </div>
-  </section>
+<section><div class="in two">
+<div><h2 data-t="h6">어디를 지났는지<br>지도로</h2><p class='lead' data-t="p6">영상에 남은 위치로 지나간 길을 그립니다.</p><ul class="more"><li data-t="b1">G센서 그래프에 급감속, 급가속, 급변이 있던 곳이 표시됩니다.</li><li data-t="b2">저장된 이벤트를 누르면 발생 5초 전부터 재생합니다.</li></ul></div>
+<div class="pic"><div class="dev ph solo"><img data-img="map" width="780" height="1695" alt="" loading=lazy decoding="async"></div></div>
+</div></section>
 
-  <footer>
-    <div>
-      <a href="https://egg2dev.github.io/eggdev-page/privacy_policy.html" data-i18n="privacy">개인정보 처리방침</a>
-      <a href="mailto:egg2dev@gmail.com" data-i18n="contact">문의</a>
-    </div>
-    <div style="margin-top:10px">© 2026 코드주주</div>
-  </footer>
-</div>
+<section class="load"><div class="in">
+<h2 data-t="h7">불러오기</h2>
+<div class="how"><div data-os="ios"><h3>iPhone · iPad</h3><p data-t="ios">차에서 뺀 USB 드라이브를 연결하고, 파일 앱에서 iPhone이나 iPad에 저장한 뒤 TeslaCam 폴더를 고르면 됩니다.</p></div><div data-os="android"><h3>Android</h3><p data-t="aos">차에서 뺀 USB 드라이브를 폰에 연결하고, TeslaCam 폴더를 Download 폴더로 옮긴 뒤 앱에서 고르면 됩니다.</p></div></div>
+<ul class="know"><li data-t="n1">Tesla 앱이나 메신저로 받은 영상에는 주행 정보가 없을 수 있습니다. 재생은 됩니다.</li><li data-t="n2">영상과 위치 정보는 기기 안에서만 처리하고 밖으로 보내지 않습니다.</li><li data-t="n3">무료이며 광고가 있습니다. 일부 기능은 광고를 보고 받은 횟수로 씁니다. 광고 제거를 한 번 사면 광고와 횟수 제한이 모두 없어집니다.</li></ul>
+</div></section>
+
+<section class="ink end"><div class="in">
+<img class="icon" src="img/icon.png" width="192" height="192" alt="" loading="lazy">
+<h2>TDashCam for Tesla</h2><div class="stores"><a class="store" data-os="ios" href="https://apps.apple.com/app/id6818066975"><b>App Store</b><span>iPhone · iPad</span></a><a class="store" data-os="android" href="https://play.google.com/store/apps/details?id=com.eggdev.tesladashcampro"><b>Google Play</b><span>Android</span></a></div><p class='free' data-t="free">무료 · 광고 제거는 한 번 결제로</p>
+<footer><a id="pp" href="https://egg2dev.github.io/eggdev-page/privacy_policy.html" data-t="privacy">개인정보 처리방침</a><a href="mailto:egg2dev@gmail.com" data-t="contact">문의</a><span>© 2026 코드주주</span></footer>
+</div></section>
+
 <script>
-(function () {
-  var T = {
-    ko: {
-      desc:"테슬라 블랙박스 영상을 속도·기어·조향 같은 주행 정보와 함께 보고, 시각과 주행 정보를 영상에 새겨 저장하세요. 6개 카메라를 한 화면에서.",
-      free:"무료 · 광고 제거는 한 번 결제로", shots:"화면 미리보기",
-      c_viewer:"뷰어 · 주행 정보", c_map:"경로 지도", c_grid:"6캠 동시 보기", c_full:"가로 전체화면", c_enc:"타임스탬프 인코딩", c_ipad:"iPad 분할 화면",
-      feats:"주요 기능",
-      f1t:"시각·주행 정보 영상 저장", f1d:"촬영 시각과 속도·기어·조향각·방향지시등 등을 영상에 새겨 새 영상으로 저장하고 바로 공유합니다.",
-      f2t:"멀티 카메라 뷰어", f2d:"전방·후방·좌우 리피터·필러 카메라를 빠르게 전환하고, 시간대 탭으로 원하는 순간으로 이동합니다.",
-      f3t:"주행 정보(SEI) 표시", f3d:"기어·속도·브레이크·가속·방향지시등·조향각·오토파일럿 상태를 영상과 동기화해 보여 줍니다.",
-      f4t:"경로 지도", f4d:"영상의 위치 정보로 주행 경로를 지도에 그리고, 재생에 맞춰 현재 위치가 움직입니다.",
-      f5t:"6캠 격자 · 전체화면", f5d:"최대 6개 카메라를 동시에 재생하고, 가로 전체화면에서는 지도와 주행 정보를 작은 창으로 띄웁니다. iPad는 분할 화면을 지원합니다.",
-      f6t:"내 기기 안에서만 처리", f6d:"영상과 위치 정보는 기기 안에서만 처리되며 서버로 전송되지 않습니다.",
-      how:"이렇게 사용하세요",
-      s1:"<b>영상 가져오기</b> — 차에서 뺀 USB의 TeslaCam 폴더를 파일 앱(또는 Android 파일)으로 기기에 저장합니다.",
-      s2:"<b>보기</b> — 뷰어 탭에서 재생하고, 카메라 전환·6캠 격자·지도를 확인합니다.",
-      s3:"<b>저장</b> — 인코딩 탭에서 시각·주행 정보를 새겨 사진 앱(또는 다운로드 폴더)에 저장합니다.",
-      note:"주행 정보는 테슬라가 블랙박스 영상에 기록한 데이터를 읽어 표시합니다. 테슬라 앱이나 메신저로 받은 영상에는 포함되지 않을 수 있습니다.",
-      privacy:"개인정보 처리방침", contact:"문의"
-    },
-    en: {
-      desc:"Watch Tesla dashcam clips together with speed, gear and steering data, and save videos with the time and driving data burned in. All 6 cameras on one screen.",
-      free:"Free · one-time purchase removes ads", shots:"Screenshots",
-      c_viewer:"Viewer · driving data", c_map:"Route map", c_grid:"6-camera grid", c_full:"Landscape fullscreen", c_enc:"Timestamp encoding", c_ipad:"iPad split view",
-      feats:"Features",
-      f1t:"Save with time and driving data", f1d:"Burn the capture time, speed, gear, steering angle and turn signals into a new video, ready to share.",
-      f2t:"Multi-camera viewer", f2d:"Switch between front, rear, repeater and pillar cameras, and jump to any moment with time tabs.",
-      f3t:"Driving data (SEI)", f3d:"Gear, speed, brake, accelerator, turn signals, steering angle and Autopilot, in sync with the video.",
-      f4t:"Route map", f4d:"Draws the driving route on a map from the video's location data, following playback.",
-      f5t:"6-camera grid · fullscreen", f5d:"Play up to 6 cameras at once; in landscape fullscreen the map and data float in small panels. iPad has a split layout.",
-      f6t:"Processed on your device", f6d:"Videos and location data are processed on your device only and never uploaded.",
-      how:"How it works",
-      s1:"<b>Load clips</b> — save the TeslaCam folder from your car's USB drive to your phone with the Files app.",
-      s2:"<b>Watch</b> — play in the Viewer tab and use camera switching, the grid and the map.",
-      s3:"<b>Save</b> — in the Encoding tab, burn in time and driving data and save to Photos (or the Download folder).",
-      note:"Driving data is read from what Tesla records in the dashcam video; clips received through the Tesla app or messengers may not include it.",
-      privacy:"Privacy Policy", contact:"Contact"
-    },
-    de: {
-      desc:"Sieh dir Tesla-Dashcam-Videos zusammen mit Fahrdaten wie Geschwindigkeit, Gang und Lenkwinkel an und speichere Videos mit eingebrannter Zeit und Fahrdaten. Alle 6 Kameras auf einem Bildschirm.",
-      free:"Kostenlos · ein einmaliger Kauf entfernt die Werbung", shots:"Bildschirmfotos",
-      c_viewer:"Viewer · Fahrdaten", c_map:"Routenkarte", c_grid:"6-Kamera-Raster", c_full:"Vollbild im Querformat", c_enc:"Zeitstempel-Kodierung", c_ipad:"iPad-Splitansicht",
-      feats:"Funktionen",
-      f1t:"Mit Zeit und Fahrdaten speichern", f1d:"Brenne Aufnahmezeit, Geschwindigkeit, Gang, Lenkwinkel und Blinker in ein neues Video ein und teile es direkt.",
-      f2t:"Multikamera-Viewer", f2d:"Wechsle schnell zwischen Front-, Heck-, Seiten- und Säulenkameras und springe über Zeit-Tabs zum gewünschten Moment.",
-      f3t:"Fahrdaten (SEI)", f3d:"Gang, Geschwindigkeit, Bremse, Gaspedal, Blinker, Lenkwinkel und Autopilot synchron zum Video.",
-      f4t:"Routenkarte", f4d:"Zeichnet die Route aus den Standortdaten des Videos auf die Karte und folgt der Wiedergabe.",
-      f5t:"6-Kamera-Raster · Vollbild", f5d:"Bis zu 6 Kameras gleichzeitig; im Querformat-Vollbild schweben Karte und Daten in kleinen Fenstern. Auf dem iPad gibt es eine geteilte Ansicht.",
-      f6t:"Nur auf deinem Gerät verarbeitet", f6d:"Videos und Standortdaten werden nur auf deinem Gerät verarbeitet und nie hochgeladen.",
-      how:"So funktioniert's",
-      s1:"<b>Aufnahmen laden</b> — Speichere den TeslaCam-Ordner vom USB-Stick deines Autos mit der Dateien-App auf dem Gerät.",
-      s2:"<b>Ansehen</b> — Wiedergabe im Viewer-Tab, mit Kamerawechsel, Raster und Karte.",
-      s3:"<b>Speichern</b> — Im Kodierungs-Tab Zeit und Fahrdaten einbrennen und in Fotos (bzw. im Download-Ordner) speichern.",
-      note:"Die Fahrdaten werden aus den Daten gelesen, die Tesla in die Dashcam-Videos schreibt. Videos aus der Tesla-App oder Messengern enthalten sie eventuell nicht.",
-      privacy:"Datenschutzerklärung", contact:"Kontakt"
-    },
-    es: {
-      desc:"Mira los vídeos de la dashcam de Tesla junto con datos de conducción como velocidad, marcha y dirección, y guárdalos con la hora y los datos grabados. Las 6 cámaras en una sola pantalla.",
-      free:"Gratis · una compra única elimina los anuncios", shots:"Capturas de pantalla",
-      c_viewer:"Visor · datos de conducción", c_map:"Mapa del recorrido", c_grid:"Cuadrícula de 6 cámaras", c_full:"Pantalla completa horizontal", c_enc:"Codificación con marca de tiempo", c_ipad:"Vista dividida en iPad",
-      feats:"Funciones",
-      f1t:"Guardar con hora y datos de conducción", f1d:"Graba la hora, la velocidad, la marcha, el ángulo de dirección y los intermitentes en un vídeo nuevo, listo para compartir.",
-      f2t:"Visor multicámara", f2d:"Cambia entre las cámaras frontal, trasera, repetidoras y de pilar, y salta a cualquier momento con las pestañas de hora.",
-      f3t:"Datos de conducción (SEI)", f3d:"Marcha, velocidad, freno, acelerador, intermitentes, ángulo de dirección y Autopilot, sincronizados con el vídeo.",
-      f4t:"Mapa del recorrido", f4d:"Dibuja el recorrido en el mapa con los datos de ubicación del vídeo y sigue la reproducción.",
-      f5t:"Cuadrícula de 6 cámaras · pantalla completa", f5d:"Reproduce hasta 6 cámaras a la vez; en pantalla completa horizontal, el mapa y los datos flotan en paneles pequeños. El iPad tiene vista dividida.",
-      f6t:"Procesado solo en tu dispositivo", f6d:"Los vídeos y los datos de ubicación se procesan solo en tu dispositivo y nunca se envían.",
-      how:"Cómo funciona",
-      s1:"<b>Cargar vídeos</b> — guarda la carpeta TeslaCam de la unidad USB de tu coche en el dispositivo con la app Archivos.",
-      s2:"<b>Ver</b> — reproduce en la pestaña Visor y usa el cambio de cámara, la cuadrícula y el mapa.",
-      s3:"<b>Guardar</b> — en la pestaña Codificación, incrusta la hora y los datos de conducción y guarda en Fotos (o en la carpeta Descargas).",
-      note:"Los datos de conducción se leen de lo que Tesla graba en los vídeos de la dashcam; es posible que los vídeos recibidos por la app de Tesla o por mensajería no los incluyan.",
-      privacy:"Política de privacidad", contact:"Contacto"
-    },
-    fr: {
-      desc:"Regardez les vidéos de la dashcam Tesla avec les données de conduite (vitesse, rapport, direction) et enregistrez-les avec l'heure et les données incrustées. Les 6 caméras sur un seul écran.",
-      free:"Gratuit · un achat unique supprime les publicités", shots:"Captures d'écran",
-      c_viewer:"Visionneuse · données de conduite", c_map:"Carte du trajet", c_grid:"Grille de 6 caméras", c_full:"Plein écran en paysage", c_enc:"Encodage avec horodatage", c_ipad:"Affichage divisé sur iPad",
-      feats:"Fonctionnalités",
-      f1t:"Enregistrer avec l'heure et les données", f1d:"Incrustez l'heure, la vitesse, le rapport, l'angle de braquage et les clignotants dans une nouvelle vidéo, prête à partager.",
-      f2t:"Visionneuse multi-caméras", f2d:"Passez entre les caméras avant, arrière, rétroviseurs et montants, et accédez au moment voulu grâce aux onglets horaires.",
-      f3t:"Données de conduite (SEI)", f3d:"Rapport, vitesse, frein, accélérateur, clignotants, angle de braquage et Autopilot, synchronisés avec la vidéo.",
-      f4t:"Carte du trajet", f4d:"Trace le trajet sur la carte à partir des données de position de la vidéo et suit la lecture.",
-      f5t:"Grille de 6 caméras · plein écran", f5d:"Lisez jusqu'à 6 caméras en même temps ; en plein écran paysage, la carte et les données flottent dans de petites fenêtres. L'iPad propose un affichage divisé.",
-      f6t:"Traité uniquement sur votre appareil", f6d:"Les vidéos et les données de position sont traitées uniquement sur votre appareil et ne sont jamais envoyées.",
-      how:"Comment ça marche",
-      s1:"<b>Charger les vidéos</b> — enregistrez le dossier TeslaCam de la clé USB de votre voiture sur l'appareil avec l'app Fichiers.",
-      s2:"<b>Regarder</b> — lisez dans l'onglet Visionneuse, avec changement de caméra, grille et carte.",
-      s3:"<b>Enregistrer</b> — dans l'onglet Encodage, incrustez l'heure et les données de conduite et enregistrez dans Photos (ou le dossier Téléchargements).",
-      note:"Les données de conduite sont lues à partir de ce que Tesla enregistre dans les vidéos de la dashcam ; les vidéos reçues via l'app Tesla ou une messagerie peuvent ne pas en contenir.",
-      privacy:"Politique de confidentialité", contact:"Contact"
-    },
-    ja: {
-      desc:"Teslaのドライブレコーダー映像を、速度・ギア・ステアリングなどの走行情報と一緒に確認し、時刻と走行情報を焼き込んで保存できます。6台のカメラを1画面で。",
-      free:"無料 · 一度の購入で広告を非表示", shots:"スクリーンショット",
-      c_viewer:"ビューア · 走行情報", c_map:"ルートマップ", c_grid:"6カメラのグリッド", c_full:"横向き全画面", c_enc:"タイムスタンプ書き込み", c_ipad:"iPad分割表示",
-      feats:"主な機能",
-      f1t:"時刻・走行情報を入れて保存", f1d:"撮影時刻・速度・ギア・ステアリング角・ウインカーなどを映像に焼き込み、新しい動画としてそのまま共有できます。",
-      f2t:"マルチカメラビューア", f2d:"前方・後方・左右リピーター・ピラーカメラをすばやく切り替え、時間帯タブで見たい場面へ移動できます。",
-      f3t:"走行情報(SEI)の表示", f3d:"ギア・速度・ブレーキ・アクセル・ウインカー・ステアリング角・オートパイロットの状態を映像と同期して表示します。",
-      f4t:"ルートマップ", f4d:"映像の位置情報から走行ルートを地図に描き、再生に合わせて現在位置が動きます。",
-      f5t:"6カメラのグリッド · 全画面", f5d:"最大6台のカメラを同時に再生でき、横向き全画面では地図と走行情報を小さなウィンドウで表示します。iPadでは分割表示に対応します。",
-      f6t:"端末内だけで処理", f6d:"映像と位置情報は端末内でのみ処理され、外部に送信されません。",
-      how:"使い方",
-      s1:"<b>映像を読み込む</b> — 車から外したUSBのTeslaCamフォルダを、ファイルAppで端末に保存します。",
-      s2:"<b>見る</b> — ビューアタブで再生し、カメラ切り替え・グリッド・地図を確認します。",
-      s3:"<b>保存する</b> — エンコードタブで時刻と走行情報を焼き込み、写真App(またはダウンロードフォルダ)に保存します。",
-      note:"走行情報は、Teslaがドライブレコーダー映像に記録したデータを読み取って表示します。Teslaアプリやメッセンジャーで受け取った映像には含まれていない場合があります。",
-      privacy:"プライバシーポリシー", contact:"お問い合わせ"
-    },
-    pt: {
-      desc:"Veja os vídeos da dashcam da Tesla com dados de condução como velocidade, mudança e direção, e guarde-os com a hora e os dados gravados. As 6 câmaras num só ecrã.",
-      free:"Grátis · uma compra única remove os anúncios", shots:"Capturas de ecrã",
-      c_viewer:"Visualizador · dados de condução", c_map:"Mapa do percurso", c_grid:"Grelha de 6 câmaras", c_full:"Ecrã inteiro na horizontal", c_enc:"Codificação com marca de tempo", c_ipad:"Vista dividida no iPad",
-      feats:"Funcionalidades",
-      f1t:"Guardar com hora e dados de condução", f1d:"Grave a hora, a velocidade, a mudança, o ângulo de direção e os piscas num novo vídeo, pronto a partilhar.",
-      f2t:"Visualizador multicâmara", f2d:"Alterne entre as câmaras frontal, traseira, retrovisores e pilares, e vá ao momento certo com os separadores por hora.",
-      f3t:"Dados de condução (SEI)", f3d:"Mudança, velocidade, travão, acelerador, piscas, ângulo de direção e Autopilot, sincronizados com o vídeo.",
-      f4t:"Mapa do percurso", f4d:"Desenha o percurso no mapa com os dados de localização do vídeo e acompanha a reprodução.",
-      f5t:"Grelha de 6 câmaras · ecrã inteiro", f5d:"Reproduza até 6 câmaras em simultâneo; em ecrã inteiro na horizontal, o mapa e os dados flutuam em painéis pequenos. O iPad tem vista dividida.",
-      f6t:"Processado apenas no seu dispositivo", f6d:"Os vídeos e os dados de localização são processados apenas no seu dispositivo e nunca são enviados.",
-      how:"Como funciona",
-      s1:"<b>Carregar vídeos</b> — guarde a pasta TeslaCam da unidade USB do seu carro no dispositivo com a app Ficheiros.",
-      s2:"<b>Ver</b> — reproduza no separador Visualizador, com mudança de câmara, grelha e mapa.",
-      s3:"<b>Guardar</b> — no separador Codificação, grave a hora e os dados de condução e guarde em Fotografias (ou na pasta Transferências).",
-      note:"Os dados de condução são lidos do que a Tesla grava nos vídeos da dashcam; os vídeos recebidos pela app da Tesla ou por mensagens podem não os incluir.",
-      privacy:"Política de privacidade", contact:"Contacto"
-    },
-    "zh-Hans": {
-      desc:"查看 Tesla 行车记录仪视频，同步显示速度、档位、转向等行驶信息，并将时间和行驶信息烧录进视频保存。6个摄像头一屏同看。",
-      free:"免费 · 一次购买即可去除广告", shots:"应用截图",
-      c_viewer:"查看器 · 行驶信息", c_map:"路线地图", c_grid:"6摄像头网格", c_full:"横屏全屏", c_enc:"时间戳编码", c_ipad:"iPad 分屏",
-      feats:"主要功能",
-      f1t:"保存带时间和行驶信息的视频", f1d:"将拍摄时间、速度、档位、转向角和转向灯烧录进新视频，可直接分享。",
-      f2t:"多摄像头查看器", f2d:"在前、后、左右后视镜和立柱摄像头之间快速切换，并通过时间标签跳到想看的时刻。",
-      f3t:"行驶信息（SEI）显示", f3d:"档位、速度、刹车、油门、转向灯、转向角和 Autopilot 状态与视频同步显示。",
-      f4t:"路线地图", f4d:"根据视频中的位置信息在地图上绘制行驶路线，并随播放移动当前位置。",
-      f5t:"6摄像头网格 · 全屏", f5d:"最多同时播放 6 个摄像头；横屏全屏时，地图和行驶信息以小窗显示。iPad 支持分屏。",
-      f6t:"仅在你的设备上处理", f6d:"视频和位置信息仅在你的设备上处理，不会上传。",
-      how:"使用方法",
-      s1:"<b>加载视频</b> — 用“文件”App 把车上 U 盘中的 TeslaCam 文件夹保存到设备。",
-      s2:"<b>观看</b> — 在“查看器”标签中播放，切换摄像头，查看网格和地图。",
-      s3:"<b>保存</b> — 在“编码”标签中烧录时间和行驶信息，并保存到“照片”（或下载文件夹）。",
-      note:"行驶信息读取自 Tesla 记录在行车记录仪视频中的数据；通过 Tesla App 或聊天软件收到的视频可能不包含这些数据。",
-      privacy:"隐私政策", contact:"联系我们"
-    },
-    "zh-Hant": {
-      desc:"檢視 Tesla 行車記錄器影片，同步顯示速度、檔位、轉向等行駛資訊，並將時間與行駛資訊燒錄進影片儲存。6個鏡頭同一畫面觀看。",
-      free:"免費 · 一次購買即可移除廣告", shots:"App 截圖",
-      c_viewer:"檢視器 · 行駛資訊", c_map:"路線地圖", c_grid:"6鏡頭格狀", c_full:"橫向全螢幕", c_enc:"時間戳記編碼", c_ipad:"iPad 分割畫面",
-      feats:"主要功能",
-      f1t:"儲存含時間與行駛資訊的影片", f1d:"將拍攝時間、速度、檔位、轉向角與方向燈燒錄進新影片，可直接分享。",
-      f2t:"多鏡頭檢視器", f2d:"在前、後、左右後視鏡與立柱鏡頭之間快速切換，並透過時間分頁跳到想看的時刻。",
-      f3t:"行駛資訊(SEI)顯示", f3d:"檔位、速度、煞車、油門、方向燈、轉向角與 Autopilot 狀態與影片同步顯示。",
-      f4t:"路線地圖", f4d:"根據影片中的位置資訊在地圖上繪製行駛路線，並隨播放移動目前位置。",
-      f5t:"6鏡頭格狀 · 全螢幕", f5d:"最多同時播放 6 個鏡頭；橫向全螢幕時，地圖與行駛資訊以小視窗顯示。iPad 支援分割畫面。",
-      f6t:"僅在你的裝置上處理", f6d:"影片與位置資訊僅在你的裝置上處理，不會上傳。",
-      how:"使用方式",
-      s1:"<b>載入影片</b> — 用「檔案」App 把車上 USB 隨身碟中的 TeslaCam 資料夾儲存到裝置。",
-      s2:"<b>觀看</b> — 在「檢視器」分頁播放，切換鏡頭，查看格狀與地圖。",
-      s3:"<b>儲存</b> — 在「編碼」分頁燒錄時間與行駛資訊，並儲存到「照片」(或下載資料夾)。",
-      note:"行駛資訊讀取自 Tesla 記錄在行車記錄器影片中的資料；透過 Tesla App 或通訊軟體收到的影片可能不含這些資料。",
-      privacy:"隱私權政策", contact:"聯絡我們"
-    }
-  };
-  var HTML_LANG = { ko:"ko", en:"en", de:"de", es:"es", fr:"fr", ja:"ja", pt:"pt-PT", "zh-Hans":"zh-Hans", "zh-Hant":"zh-Hant" };
-
-  var ua = navigator.userAgent || "";
-  // iPadOS는 Mac처럼 보이므로 터치 지점 수로 구분한다
-  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var isAndroid = /Android/.test(ua);
-  var go = /[?&]go=1(&|$)/.test(location.search);
-  // 기본은 본문을 보여 주고, 주소 뒤에 ?go=1을 붙이면 기기에 맞는 스토어로 바로 이동한다
-  if (go && isIOS) { location.replace(document.getElementById("ios").href); return; }
-  if (go && isAndroid) { location.replace(document.getElementById("android").href); return; }
-  // 휴대폰에서는 해당 스토어 버튼만 남긴다
-  if (isIOS || isAndroid) {
-    var hide = isIOS ? ["android", "android2"] : ["ios", "ios2"];
-    for (var h = 0; h < hide.length; h++) document.getElementById(hide[h]).style.display = "none";
-  }
-
-  function detect() {
-    var q = /[?&]lang=([\w-]+)/.exec(location.search);
-    var saved = null;
-    try { saved = localStorage.getItem("lang"); } catch (e) {}
-    var cands = [];
-    if (q) cands.push(q[1]);
-    if (saved) cands.push(saved);
-    var nav = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
-    for (var i = 0; i < nav.length; i++) cands.push(nav[i]);
-    for (var c = 0; c < cands.length; c++) {
-      var l = String(cands[c]).toLowerCase();
-      if (l.indexOf("zh") === 0) return /tw|hk|mo|hant/.test(l) ? "zh-Hant" : "zh-Hans";
-      var base = l.split("-")[0];
-      if (T[base]) return base;
-    }
-    return "en";
-  }
-
-  function apply(lang) {
-    var d = T[lang] || T.en;
-    document.documentElement.lang = HTML_LANG[lang] || "en";
-    var nodes = document.querySelectorAll("[data-i18n]");
-    for (var i = 0; i < nodes.length; i++) {
-      var v = d[nodes[i].getAttribute("data-i18n")];
-      if (v) nodes[i].innerHTML = v;
-    }
-    var figs = document.querySelectorAll(".shot");
-    for (var f = 0; f < figs.length; f++) {
-      var cap = figs[f].querySelector("figcaption");
-      figs[f].querySelector("img").alt = cap ? cap.textContent : "";
-    }
-    var sel = document.getElementById("lang");
-    if (sel) sel.value = lang;
-  }
-
-  apply(detect());
-  document.getElementById("lang").addEventListener("change", function (e) {
-    try { localStorage.setItem("lang", e.target.value); } catch (err) {}
-    apply(e.target.value);
-  });
+(function(){
+var T={"ko":{"h1":"테슬라 블랙박스<br>폰으로 보기","p1":"USB에 담긴 영상을 폰으로 옮긴 뒤 불러오세요.","h2":"그때 속도가<br>몇이었는지","p2":"조향, 브레이크, 방향지시등, FSD까지.<br>차가 영상에 남긴 값을 그대로 보여 줍니다.","h3":"카메라 여섯 대를<br>한 번에","g0":"격자 보기","g1":"작은 화면을 누르면 그 카메라가 크게 바뀝니다.","f0":"전체 화면","f1":"속도와 지도는 옮기거나 접을 수 있습니다.","h4":"필요한 구간만<br>잘라서 저장","p4":"1분씩 나뉜 영상도 하나로 이어 붙입니다.","a1":"시각 글자의 위치와 크기를 고를 수 있습니다.","a2":"주행 정보를 넣어도 해상도는 그대로입니다. 기기가 지원하지 않는 해상도면 낮춰서 저장하고 알려 줍니다.","h5":"여러 카메라를<br>영상 하나로","pip0":"PIP","pip1":"앞 화면 위에 뒤 화면을 작게 얹습니다.","mer0":"병합","mer1":"여섯 대를 나란히 붙입니다.","h6":"어디를 지났는지<br>지도로","p6":"영상에 남은 위치로 지나간 길을 그립니다.","b1":"G센서 그래프에 급감속, 급가속, 급변이 있던 곳이 표시됩니다.","b2":"저장된 이벤트를 누르면 발생 5초 전부터 재생합니다.","h7":"불러오기","ios":"차에서 뺀 USB 드라이브를 연결하고, 파일 앱에서 iPhone이나 iPad에 저장한 뒤 TeslaCam 폴더를 고르면 됩니다.","aos":"차에서 뺀 USB 드라이브를 폰에 연결하고, TeslaCam 폴더를 Download 폴더로 옮긴 뒤 앱에서 고르면 됩니다.","n1":"Tesla 앱이나 메신저로 받은 영상에는 주행 정보가 없을 수 있습니다. 재생은 됩니다.","n2":"영상과 위치 정보는 기기 안에서만 처리하고 밖으로 보내지 않습니다.","n3":"무료이며 광고가 있습니다. 일부 기능은 광고를 보고 받은 횟수로 씁니다. 광고 제거를 한 번 사면 광고와 횟수 제한이 모두 없어집니다.","free":"무료 · 광고 제거는 한 번 결제로","privacy":"개인정보 처리방침","contact":"문의","cams":["전면","좌측 B필러","후면","우측 B필러","좌측 리피터","우측 리피터"]},"en":{"h1":"Tesla dashcam<br>on your phone","p1":"Copy the clips from your USB drive to your phone, then open them.","h2":"How fast<br>was I going?","p2":"Steering, brake, turn signals and FSD, too.<br>Shown exactly as the car recorded them.","h3":"All six cameras<br>at once","g0":"Grid view","g1":"Tap a small view to make it the big one.","f0":"Full screen","f1":"Move or collapse the speed and the map.","h4":"Save only the<br>part you need","p4":"One-minute clips can be joined into one.","a1":"Choose the position and size of the time text.","a2":"Adding driving data does not lower the resolution. If your device does not support a resolution, the app saves at a lower one and tells you.","h5":"Several cameras,<br>one video","pip0":"PIP","pip1":"The rear view sits small on top of the front.","mer0":"Merge","mer1":"All six, side by side.","h6":"See where<br>you drove","p6":"Your route, drawn from the location in the video.","b1":"The G-sensor graph marks hard braking, hard acceleration and sudden changes.","b2":"Tap a saved event to play from 5 seconds before it happened.","h7":"Loading videos","ios":"Connect the USB drive from your car, copy the files to your iPhone or iPad with the Files app, then choose the TeslaCam folder.","aos":"Connect the USB drive from your car to your phone, move the TeslaCam folder to the Download folder, then choose it in the app.","n1":"Videos received through the Tesla app or a messenger may not contain driving data. They still play.","n2":"Videos and location data are processed on your device only and are not sent anywhere.","n3":"The app is free with ads. Some features use credits you get by watching an ad. A one-time Remove Ads purchase removes all ads and limits.","free":"Free · one-time purchase removes ads","privacy":"Privacy Policy","contact":"Contact","cams":["Front","Left B-Pillar","Rear","Right B-Pillar","Left Repeater","Right Repeater"]},"de":{"h1":"Tesla-Dashcam<br>auf dem Handy","p1":"Clips vom USB-Stick auf das Handy kopieren und dann öffnen.","h2":"Wie schnell<br>war ich da?","p2":"Auch Lenkung, Bremse, Blinker und FSD/TAD.<br>Genau so, wie das Auto es aufgezeichnet hat.","h3":"Alle sechs<br>Kameras zugleich","g0":"Rasteransicht","g1":"Auf ein kleines Bild tippen, und es wird groß.","f0":"Vollbild","f1":"Tempo und Karte verschieben oder einklappen.","h4":"Nur speichern,<br>was du brauchst","p4":"Einminütige Clips lassen sich zu einem verbinden.","a1":"Position und Größe der Zeitanzeige sind wählbar.","a2":"Fahrdaten verringern die Auflösung nicht. Unterstützt dein Gerät eine Auflösung nicht, speichert die App in einer niedrigeren und sagt dir Bescheid.","h5":"Mehrere Kameras,<br>ein Video","pip0":"PIP","pip1":"Das Heckbild liegt klein über dem Frontbild.","mer0":"Zusammenfügen","mer1":"Alle sechs nebeneinander.","h6":"Wo du<br>gefahren bist","p6":"Die Strecke, gezeichnet aus dem Standort im Video.","b1":"Das G-Sensor-Diagramm markiert starkes Bremsen, starkes Beschleunigen und abrupte Änderungen.","b2":"Tippe auf ein gespeichertes Ereignis, um 5 Sekunden davor zu starten.","h7":"Videos laden","ios":"Schließe den USB-Stick aus dem Auto an, sichere die Dateien in der Dateien-App auf deinem iPhone oder iPad und wähle dann den Ordner TeslaCam.","aos":"Schließe den USB-Stick aus dem Auto an dein Handy an, verschiebe den Ordner TeslaCam in den Ordner Download und wähle ihn dann in der App.","n1":"Videos, die du über die Tesla-App oder einen Messenger erhalten hast, enthalten eventuell keine Fahrdaten. Abspielen lassen sie sich trotzdem.","n2":"Videos und Standortdaten werden nur auf deinem Gerät verarbeitet und nirgendwohin gesendet.","n3":"Die App ist kostenlos und enthält Werbung. Einige Funktionen nutzen Guthaben, das du durch Ansehen einer Werbung erhältst. Ein einmaliger Kauf entfernt alle Werbung und alle Begrenzungen.","free":"Kostenlos · ein einmaliger Kauf entfernt die Werbung","privacy":"Datenschutzerklärung","contact":"Kontakt","cams":["Vorne","Linke B Säule","Hinten","Rechte B Säule","Linker Repeater","Rechter Repeater"]},"es":{"h1":"Tu dashcam Tesla<br>en el móvil","p1":"Copia los clips del USB al móvil y ábrelos.","h2":"¿A qué velocidad<br>iba?","p2":"También dirección, freno, intermitentes y FSD/TAD.<br>Tal como los registró el coche.","h3":"Las seis cámaras<br>a la vez","g0":"Cuadrícula","g1":"Toca una imagen pequeña y pasa a ser la grande.","f0":"Pantalla completa","f1":"Mueve o contrae la velocidad y el mapa.","h4":"Guarda solo<br>lo que necesitas","p4":"Los clips de un minuto se pueden unir en uno.","a1":"Elige la posición y el tamaño del texto de la hora.","a2":"Añadir los datos de conducción no reduce la resolución. Si tu dispositivo no admite una resolución, la app guarda en una inferior y te avisa.","h5":"Varias cámaras,<br>un solo vídeo","pip0":"PIP","pip1":"La trasera, en pequeño sobre la delantera.","mer0":"Combinar","mer1":"Las seis, una al lado de otra.","h6":"Mira por dónde<br>pasaste","p6":"El recorrido, según la ubicación del vídeo.","b1":"El gráfico del sensor G marca frenazos, acelerones y cambios bruscos.","b2":"Toca un evento guardado para reproducir desde 5 segundos antes.","h7":"Cargar los vídeos","ios":"Conecta la memoria USB del coche, guarda los archivos en tu iPhone o iPad con la app Archivos y elige la carpeta TeslaCam.","aos":"Conecta la memoria USB del coche al móvil, mueve la carpeta TeslaCam a la carpeta Download y elígela en la app.","n1":"Los vídeos recibidos por la app de Tesla o por mensajería pueden no incluir datos de conducción. Aun así se reproducen.","n2":"Los vídeos y la ubicación se procesan solo en tu dispositivo y no se envían a ningún sitio.","n3":"La app es gratuita y tiene anuncios. Algunas funciones usan créditos que se obtienen viendo un anuncio. Una compra única elimina todos los anuncios y límites.","free":"Gratis · una compra única elimina los anuncios","privacy":"Política de privacidad","contact":"Contacto","cams":["Frontal","Pilar B izquierdo","Trasera","Pilar B derecho","Repetidor izquierdo","Repetidor derecho"]},"fr":{"h1":"La dashcam Tesla<br>sur téléphone","p1":"Copiez les clips de la clé USB sur votre téléphone, puis ouvrez-les.","h2":"À quelle vitesse<br>roulais-je ?","p2":"Mais aussi volant, frein, clignotants et FSD/TAD.<br>Tels que la voiture les a enregistrés.","h3":"Les six caméras<br>en même temps","g0":"Grille","g1":"Touchez une petite image pour l’agrandir.","f0":"Plein écran","f1":"Déplacez ou repliez la vitesse et la carte.","h4":"Ne gardez que<br>l’essentiel","p4":"Les clips d’une minute s’assemblent en un seul.","a1":"Choisissez la position et la taille du texte de l’heure.","a2":"Les infos de conduite ne réduisent pas la résolution. Si votre appareil ne prend pas en charge une résolution, l’app en utilise une plus basse et vous prévient.","h5":"Plusieurs caméras,<br>une seule vidéo","pip0":"PIP","pip1":"L’arrière en petit, posé sur l’avant.","mer0":"Fusion","mer1":"Les six, côte à côte.","h6":"Voyez par où<br>vous êtes passé","p6":"Le trajet, tracé d’après la position dans la vidéo.","b1":"Le graphique du capteur G signale les freinages, les accélérations et les changements brusques.","b2":"Touchez un événement enregistré pour démarrer 5 secondes avant.","h7":"Charger les vidéos","ios":"Branchez la clé USB de la voiture, enregistrez les fichiers sur votre iPhone ou iPad avec l’app Fichiers, puis choisissez le dossier TeslaCam.","aos":"Branchez la clé USB de la voiture sur votre téléphone, déplacez le dossier TeslaCam dans le dossier Download, puis choisissez-le dans l’app.","n1":"Les vidéos reçues par l’app Tesla ou une messagerie peuvent ne pas contenir d’infos de conduite. Elles restent lisibles.","n2":"Les vidéos et la position sont traitées uniquement sur votre appareil et ne sont envoyées nulle part.","n3":"L’app est gratuite et contient des publicités. Certaines fonctions utilisent des crédits obtenus en regardant une publicité. Un achat unique supprime toutes les publicités et toutes les limites.","free":"Gratuit · un achat unique supprime les publicités","privacy":"Politique de confidentialité","contact":"Contact","cams":["Avant","Montant B gauche","Arrière","Montant B droit","Répéteur gauche","Répéteur droit"]},"ja":{"h1":"テスラのドラレコを<br>スマホで見る","p1":"USBの動画をスマホに移してから読み込んでください。","h2":"あのとき<br>何キロだった？","p2":"操舵、ブレーキ、ウインカー、FSDも。<br>車が動画に残した値をそのまま表示します。","h3":"6台のカメラを<br>まとめて","g0":"グリッドビュー","g1":"小さい画面をタップすると大きく切り替わります。","f0":"全画面","f1":"速度と地図は動かしたり、<nobr>たたんだり</nobr>できます。","h4":"必要なところだけ<br>切って保存","p4":"1分ごとの動画も1本につなげられます。","a1":"時刻の位置と大きさを選べます。","a2":"走行情報を入れても解像度は変わりません。端末が対応していない解像度の場合は、下げて保存し、お知らせします。","h5":"複数のカメラを<br>1本の動画に","pip0":"PIP","pip1":"前の映像に、後ろの映像を小さく重ねます。","mer0":"結合","mer1":"6台を並べて1つにします。","h6":"どこを通ったか<br>地図で","p6":"動画に残った位置情報から、走った道を描きます。","b1":"Gセンサーのグラフに、急減速、急加速、急な変化があった場所を示します。","b2":"保存されたイベントをタップすると、発生の5秒前から再生します。","h7":"動画の読み込み","ios":"車から外したUSBドライブを接続し、ファイルアプリでiPhoneまたはiPadに保存してから、TeslaCamフォルダを選びます。","aos":"車から外したUSBドライブをスマートフォンに接続し、TeslaCamフォルダをDownloadフォルダに移してから、アプリで選びます。","n1":"Teslaアプリやメッセンジャーで受け取った動画には、走行情報が含まれないことがあります。再生はできます。","n2":"動画と位置情報は端末の中だけで処理し、外部には送信しません。","n3":"無料で使えますが、広告が表示されます。一部の機能は、広告を見て得た回数を使います。広告削除を一度購入すると、広告と回数制限がすべてなくなります。","free":"無料 · 一度の購入で広告を非表示","privacy":"プライバシーポリシー","contact":"お問い合わせ","cams":["前面","左Bピラー","後面","右Bピラー","左リピーター","右リピーター"]},"pt":{"h1":"A dashcam Tesla<br>no telemóvel","p1":"Copie os clipes da pen USB para o telemóvel e abra-os.","h2":"A que velocidade<br>ia eu?","p2":"E também direção, travão, piscas e FSD/TAD.<br>Tal como o carro os registou.","h3":"As seis câmaras<br>ao mesmo tempo","g0":"Grelha","g1":"Toque numa imagem pequena para a ver em grande.","f0":"Ecrã inteiro","f1":"Mova ou recolha a velocidade e o mapa.","h4":"Guarde só<br>o que precisa","p4":"Os clipes de um minuto podem ser unidos num só.","a1":"Escolha a posição e o tamanho do texto da hora.","a2":"Os dados de condução não reduzem a resolução. Se o dispositivo não suportar uma resolução, a app guarda numa inferior e avisa.","h5":"Várias câmaras,<br>um só vídeo","pip0":"PIP","pip1":"A traseira, em pequeno, sobre a dianteira.","mer0":"Mesclar","mer1":"As seis, lado a lado.","h6":"Veja por onde<br>passou","p6":"O percurso, a partir da localização no vídeo.","b1":"O gráfico do sensor G assinala travagens, acelerações e mudanças bruscas.","b2":"Toque num evento guardado para reproduzir a partir de 5 segundos antes.","h7":"Carregar os vídeos","ios":"Ligue a pen USB do carro, guarde os ficheiros no iPhone ou iPad com a app Ficheiros e escolha a pasta TeslaCam.","aos":"Ligue a pen USB do carro ao telemóvel, mova a pasta TeslaCam para a pasta Download e escolha-a na app.","n1":"Os vídeos recebidos pela app Tesla ou por mensagens podem não ter dados de condução. Mesmo assim, são reproduzidos.","n2":"Os vídeos e a localização são processados apenas no seu dispositivo e não são enviados para lado nenhum.","n3":"A app é gratuita e tem anúncios. Algumas funções usam créditos obtidos ao ver um anúncio. Uma compra única remove todos os anúncios e limites.","free":"Grátis · uma compra única remove os anúncios","privacy":"Política de privacidade","contact":"Contacto","cams":["Frontal","Pilar B esquerdo","Traseira","Pilar B direito","Repetidor esquerdo","Repetidor direito"]},"zh-Hans":{"h1":"特斯拉行车记录<br>在手机上看","p1":"先把 U 盘里的视频拷到手机，再打开。","h2":"当时的车速<br>是多少？","p2":"还有转向、刹车、转向灯和 FSD。<br>车辆记录了什么，就显示什么。","h3":"六个摄像头<br>同时播放","g0":"网格视图","g1":"点一下小画面，就换成大画面。","f0":"全屏","f1":"车速和地图可以移动，也可以收起。","h4":"只保存<br>需要的那一段","p4":"一分钟一段的视频，也能拼成一个。","a1":"可选择时间文字的位置和大小。","a2":"加入行车信息不会降低分辨率。如果设备不支持该分辨率，会降低后保存并提示您。","h5":"多个摄像头<br>合成一个视频","pip0":"PIP","pip1":"前方画面上，叠加小小的后方画面。","mer0":"合并","mer1":"六个画面并排显示。","h6":"走过哪条路<br>看地图","p6":"根据视频里的位置信息画出路线。","b1":"G 传感器图表会标出急减速、急加速和突变的位置。","b2":"点按已保存的事件，从发生前 5 秒开始播放。","h7":"导入视频","ios":"连接从车上取下的 U 盘，用“文件”App 把文件存到 iPhone 或 iPad，然后选择 TeslaCam 文件夹。","aos":"把从车上取下的 U 盘连接到手机，将 TeslaCam 文件夹移到 Download 文件夹，然后在应用中选择它。","n1":"通过 Tesla 应用或聊天软件收到的视频可能不含行车信息，但仍可播放。","n2":"视频和位置信息只在您的设备上处理，不会发送到外部。","n3":"应用免费，含广告。部分功能使用观看广告获得的次数。一次性购买“移除广告”后，广告和次数限制全部取消。","free":"免费 · 一次购买即可去除广告","privacy":"隐私政策","contact":"联系我们","cams":["前方","左侧B柱","后方","右侧B柱","左侧中继","右侧中继"]},"zh-Hant":{"h1":"特斯拉行車記錄<br>在手機上看","p1":"先把 USB 裡的影片移到手機，再開啟。","h2":"當時的車速<br>是多少？","p2":"還有轉向、煞車、方向燈和 FSD。<br>車輛記錄了什麼，就顯示什麼。","h3":"六支鏡頭<br>同時播放","g0":"格狀檢視","g1":"點一下小畫面，就換成大畫面。","f0":"全螢幕","f1":"車速和地圖可以移動，也可以收合。","h4":"只儲存<br>需要的那一段","p4":"一分鐘一段的影片，也能接成一支。","a1":"可選擇時間文字的位置和大小。","a2":"加入行車資訊不會降低解析度。若裝置不支援該解析度，會降低後儲存並通知您。","h5":"多支鏡頭<br>合成一支影片","pip0":"PIP","pip1":"前方畫面上，疊加小小的後方畫面。","mer0":"合併","mer1":"六個畫面並排顯示。","h6":"走過哪條路<br>看地圖","p6":"依影片裡的位置資訊畫出路線。","b1":"G 感測器圖表會標出急減速、急加速和突變的位置。","b2":"點按已儲存的事件，從發生前 5 秒開始播放。","h7":"匯入影片","ios":"連接從車上取下的 USB 隨身碟，用「檔案」App 把檔案存到 iPhone 或 iPad，然後選擇 TeslaCam 檔案夾。","aos":"把從車上取下的 USB 隨身碟連接到手機，將 TeslaCam 資料夾移到 Download 資料夾，然後在應用程式中選擇它。","n1":"透過 Tesla App 或通訊軟體收到的影片可能沒有行車資訊，但仍可播放。","n2":"影片和位置資訊只在您的裝置上處理，不會傳送到外部。","n3":"App 免費，含廣告。部分功能使用觀看廣告取得的次數。一次性購買「移除廣告」後，廣告和次數限制全部取消。","free":"免費 · 一次購買即可移除廣告","privacy":"隱私權政策","contact":"聯絡我們","cams":["前方","左側B柱","後方","右側B柱","左側中繼","右側中繼"]}};
+var CAMS=["front", "left_pillar", "back", "right_pillar", "left_repeater", "right_repeater"];
+var $=function(s){return document.querySelectorAll(s)},ua=navigator.userAgent||"";
+// iPadOS는 Mac처럼 보이므로 터치 지점 수로 구분한다
+var os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"";
+// 주소 뒤에 ?go=1을 붙이면 기기에 맞는 스토어로 바로 이동한다
+if(os&&/[?&]go=1(&|$)/.test(location.search)){location.replace(document.querySelector('.store[data-os="'+os+'"]').href);return}
+// 휴대폰·태블릿에서는 그 기기의 스토어와 불러오기 설명만 남긴다
+if(os)$('[data-os]').forEach(function(e){if(e.dataset.os!==os)e.style.display="none"});
+function detect(){
+  var q=/[?&]lang=([\w-]+)/.exec(location.search),c=q?[q[1]]:[];
+  try{var s=localStorage.getItem("lang");if(s)c.push(s)}catch(e){}
+  c=c.concat(navigator.languages&&navigator.languages.length?[].slice.call(navigator.languages):[navigator.language||"en"]);
+  for(var i=0;i<c.length;i++){var l=String(c[i]).toLowerCase();if(l.indexOf("zh")===0)return/tw|hk|mo|hant/.test(l)?"zh-Hant":"zh-Hans";l=l.split("-")[0];if(T[l])return l}
+  return"en";
+}
+var cur,main=document.getElementById("main"),out=document.getElementById("cam");
+function names(){var n=T[cur].cams;out.textContent=n[CAMS.indexOf(main.dataset.cam)];main.alt=out.textContent;
+  $(".stage button").forEach(function(b){b.setAttribute("aria-label",n[CAMS.indexOf(b.dataset.cam)])})}
+function apply(l){
+  cur=l;var d=T[l];document.documentElement.lang=l==="pt"?"pt-PT":l;document.getElementById("lang").value=l;
+  $("[data-t]").forEach(function(e){e.innerHTML=d[e.dataset.t]});
+  $("[data-img]").forEach(function(e){e.src="img/"+l+"/"+e.dataset.img+".webp"});
+  document.getElementById("pp").href="https://egg2dev.github.io/eggdev-page/privacy_policy.html#"+(l==="ko"?"ko":"en");
+  // 제목이 두 줄을 넘지 않게, 가장 긴 줄의 폭(em)을 재어 글자 크기 상한을 정한다
+  var n=1;$("h1,h2").forEach(function(h){if(!h.querySelector("br"))return;h.style.cssText="font-size:100px;width:max-content;white-space:nowrap";n=Math.max(n,h.offsetWidth/100);h.style.cssText=""});
+  document.documentElement.style.setProperty("--n",n);
+  document.title="TDashCam for Tesla – "+d.h1.replace(/<br>/g," ").replace(/<[^>]+>/g,"");names();
+}
+// 앱의 격자 보기처럼 작은 화면을 누르면 큰 화면과 자리를 바꾼다
+$(".stage button").forEach(function(b){b.addEventListener("click",function(){
+  var i=b.firstElementChild,swap=function(){var c=main.dataset.cam,s=main.src;main.dataset.cam=b.dataset.cam;main.src=i.src;b.dataset.cam=c;i.src=s;names()};
+  if(!document.startViewTransition)return swap();
+  main.style.viewTransitionName="a";b.style.viewTransitionName="b";
+  document.startViewTransition(function(){swap();main.style.viewTransitionName="b";b.style.viewTransitionName="a"}).finished.finally(function(){main.style.viewTransitionName=b.style.viewTransitionName=""});
+})});
+apply(detect());
+document.getElementById("lang").addEventListener("change",function(e){try{localStorage.setItem("lang",e.target.value)}catch(x){}apply(e.target.value)});
 })();
 </script>
 </body>
